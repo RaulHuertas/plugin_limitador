@@ -1,6 +1,7 @@
 import { Plugin } from "@opencode/plugin/tui"
 import { Show } from "solid-js"
 import { PANEL_ID, TUI_PLUGIN_ID } from "./constants"
+import { BlockPeakHoursRpc } from "./rpc.js"
 
 export default Plugin.define({
   id: TUI_PLUGIN_ID,
@@ -47,5 +48,19 @@ export default Plugin.define({
         return null
       },
     })
+
+    const rpc = context.client.rpc(BlockPeakHoursRpc)
+
+    const unsubscribe = rpc.events.on("blocked", (event) => {
+      context.ui.toast.show({
+        message: event.data.message as string,
+        variant: "warning",
+      })
+    })
+
+    return () => {
+      unsubscribe()
+    }
+
   },
 })

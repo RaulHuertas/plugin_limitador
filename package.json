@@ -1,5 +1,5 @@
 {
-  "name": "opencode-v2-plugin-starter",
+  "name": "opencode-v2-plugin-limitador",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -15,7 +15,8 @@
     "verify": "bun run check:v2 && bun run typecheck && bun test"
   },
   "dependencies": {
-    "@opencode/plugin": "2.0.16"
+    "@opencode/plugin": "2.0.16",
+    "opencode-v2-plugin-starter": "."
   },
   "peerDependencies": {
     "@opentui/core": ">=0.5.8",
